@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsive Checker</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="toolbar">
+    <form id="url-form" class="row">
+      <label for="url" class="sr-only">Website URL</label>
+      <input id="url" type="text" placeholder="Enter a URL, e.g. example.com" autocomplete="off" />
+      <button type="submit" class="primary">Load</button>
+    </form>
+
+    <div class="row">
+      <label for="device-select" class="sr-only">Device preset</label>
+      <select id="device-select"></select>
+      <button id="add-device" type="button" title="Add the selected device">+ Add</button>
+    </div>
+
+    <div class="row">
+      <label for="custom-w" class="sr-only">Custom width</label>
+      <input id="custom-w" type="number" min="200" max="4000" value="800" class="num" />
+      <span>×</span>
+      <label for="custom-h" class="sr-only">Custom height</label>
+      <input id="custom-h" type="number" min="200" max="4000" value="600" class="num" />
+      <button id="add-custom" type="button" title="Add a frame with this size">+ Custom</button>
+    </div>
+
+    <div class="row">
+      <button id="rotate-all" type="button" title="Rotate all frames (R)">⟳ Rotate all</button>
+      <label for="zoom" class="sr-only">Zoom</label>
+      <select id="zoom" title="Zoom">
+        <option value="fit">Fit</option>
+        <option value="1">100%</option>
+        <option value="0.75">75%</option>
+        <option value="0.5">50%</option>
+        <option value="0.25">25%</option>
+      </select>
+      <button id="layout" type="button" title="Toggle layout">Layout: Row</button>
+      <button id="theme" type="button" title="Toggle dark mode">◐</button>
+    </div>
+  </header>
+
+  <div id="notice" class="notice" hidden>
+    <span>If a frame stays blank, the site probably blocks embedding. Use the ↗ button on the frame to open it in a new tab.</span>
+    <button id="notice-close" type="button" aria-label="Dismiss">✕</button>
+  </div>
+
+  <main id="canvas" class="canvas">
+    <p id="empty" class="empty">Enter a URL above and add some devices to get started.</p>
+  </main>
+
+  <script src="js/devices.js"></script>
+  <script src="js/scale.js"></script>
+  <script src="js/frames.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
